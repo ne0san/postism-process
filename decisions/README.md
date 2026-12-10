@@ -64,3 +64,6 @@
 | [0033](0033-client-expo-mobile-and-web.md) | クライアントは、Expo(React Native)でスマホとWebを作る。デスクトップは必要になったら検討する | 承認 | 2026-11-16 |
 | [0034](0034-failed-classification-and-trash-screens.md) | 分類失敗のメモの見せ方と操作、ゴミ箱画面のデザイン | 承認 | 2026-11-17 |
 | [0035](0035-web-pc-design-rules.md) | Web版(PC幅)のデザインのルール | 承認 | 2026-11-17 |
+| [0036](0036-development-order-and-skeleton-driven.md) | 開発の進め方: 画面の見本 → 環境 → Issue単位の実装。実装は骨組みから書く | 承認 | 2026-12-10 |
+| [0037](0037-login-email-password-totp.md) | ログインは、メール+パスワード+TOTP(MFA必須)から作る(0031の一部を置き換える) | 承認 | 2026-11-26 |
+| [0038](0038-signedup-and-event-store-tables.md) | SignedUpの記録と、イベント・冪等キーのテーブルの形 | 承認 | 2026-12-09 |

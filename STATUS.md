@@ -1,7 +1,7 @@
 # 現在地
 
-最終更新: 2026-11-17
-フェーズ: 設計の前の準備(進め方、記録の仕組み、リポジトリの整備)
+最終更新: 2026-12-10
+フェーズ: 実装の準備(ローカル環境ができた。ログインの単位1の骨組みをマージした)
 
 ## 決定済み
 
@@ -41,11 +41,14 @@
 - クライアントは、Expo(React Native)でスマホとWebを作る。Expoでできることは、Expoで。デスクトップは必要になったら検討する。ネイティブのUIを使いたい([0033](decisions/0033-client-expo-mobile-and-web.md))
 - 分類失敗のメモは、赤い丸囲みの「!」で示し、長押しメニューに「もう一度分類する」を置く。ゴミ箱画面(一覧・長押し・空)のデザイン。入口は未決([0034](decisions/0034-failed-classification-and-trash-screens.md))
 - Web版(PC幅)のデザイン: サイドバー + 1カラム、入力欄は常駐、行のメニューは「…」と右クリック、ガラス表現はiOSのみ、ライトとダークの両方を描く。スマホ幅のWebはいまは作らない([0035](decisions/0035-web-pc-design-rules.md))
+- 進め方: Web画面の見本 → ローカル → dev → 本番 → Issue単位の実装 → リリース。実装は骨組みから書く([0036](decisions/0036-development-order-and-skeleton-driven.md))
+- ログインは、メール+パスワード+TOTP(MFA必須)から。パスキーは後でパスワードの代替に。Apple・Googleは後。0031の一部を置き換える([0037](decisions/0037-login-email-password-totp.md))
+- `SignedUp` は自動イベント(冪等キーなし)。イベントのテーブルは `sk` が数値の連番(1始まり)、冪等キーは別テーブル([0038](decisions/0038-signedup-and-event-store-tables.md))
 
 ## 次にやること
 
 1. Apple Watch版のUI(PC幅のWebは[0035](decisions/0035-web-pc-design-rules.md)で描いた)
-2. ローカルで骨組みを通す → 薄く本番へ(実行基盤は0024で確定済み)
+2. ログインの単位1(サインアップと確認コード)の本実装(骨組みはpostismのPR #11でマージ済み。[0036](decisions/0036-development-order-and-skeleton-driven.md))
 
 ## あとでやる
 
@@ -63,7 +66,9 @@ Issueにする前の候補。Issueにしたら、この一覧から消す([0020]
 - デスクトップ版の技術選定(必要になったとき。[0033](decisions/0033-client-expo-mobile-and-web.md))
 - 完了のワンタッチ取り消し(完了を打ち消すイベントを追加する形。[0025](decisions/0025-data-retention-and-deletion-policy.md))
 - 後方互換性のあるAPI設計の調査と考察
-- ログイン手段の追加(メール+パスワード、パスキーなど。[0031](decisions/0031-authentication-cognito-social.md))
+- ログイン手段の追加(パスキー、Google。メール+パスワードは先に入れた。Appleは別にIssue化。[0037](decisions/0037-login-email-password-totp.md))
+- PostConfirmation(`SignedUp` の記録)が失敗したときの扱い(SQSとデッドレターキューを挟む案は据え置き。[0038](decisions/0038-signedup-and-event-store-tables.md))
+- 登録済みメールが分かってしまう挙動の対策(いまは受け入れる。[0037](decisions/0037-login-email-password-totp.md))
 - AIプロバイダの追加検証(OpenAIとAmazon Bedrockを試す。Bedrockは未経験で学習コストが大きそうなので、その見積りも含める。暫定のClaude Haiku 5.5の見直し材料にする。[0023](decisions/0023-classification-contract.md))
 - 分類モードの選択(Jevによる爆速分類が体験として面白い可能性があるため、高速分類モードと高精度分類モードを最小実装して体験を確かめる。[0023](decisions/0023-classification-contract.md))
 - postismをprocessから独立させる(コントリビュートを受け入れる前に。きっかけは、CONTRIBUTING.mdを書く時点や、外部からの反応。postism側のIssueテンプレとPRテンプレの、processへの言及2か所の直しを含む)
@@ -93,6 +98,9 @@ Issueにする前の候補。Issueにしたら、この一覧から消す([0020]
 - レビューの観点
 - GitHub Projectの公開範囲(Insightsが公開側から見えるかの確認を含む)
 - Claude Codeから過程リポジトリを読む具体的な方法
+- Cognitoのプラン(LiteかEssentials。TOTPはLiteでも使える。パスキーはEssentials以上。[0037](decisions/0037-login-email-password-totp.md))
+- 削除したユーザーの `sub` が再利用されないことの確認(AWSに確認するか、`sub` 以外をユーザーIDにするか。[0038](decisions/0038-signedup-and-event-store-tables.md))
+- コードのディレクトリ構成(`packages/auth` を共有パッケージとして新設した。postismのPR #11)
 
 ## 未承認の仮案(決定ではない)
 
